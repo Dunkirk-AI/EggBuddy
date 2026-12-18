@@ -1,0 +1,12 @@
+'use strict';
+const path=require('node:path'),fs=require('node:fs');
+const base=path.resolve(__dirname,'..');
+const out=fs.mkdtempSync(path.join(base,'qa-'));
+const runtime=process.argv[2] || path.join(base,'node_modules/electron/dist');
+fs.cpSync(runtime,out,{recursive:true,filter:file=>path.basename(file)!=='default_app.asar'});
+const target=path.join(out,'resources/app');
+fs.cpSync(path.join(base,'app'),target,{recursive:true});
+const main=process.argv.includes('--live')?'gui-live.cjs':'gui.cjs';
+for (const file of [main,'fixture.png']) fs.copyFileSync(path.join(__dirname,file),path.join(target,file));
+fs.writeFileSync(path.join(target,'package.json'),JSON.stringify({name:'game-buddy-qa',main}));
+console.log(out);

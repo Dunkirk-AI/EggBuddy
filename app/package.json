@@ -1,0 +1,8 @@
+{
+  "name": "game-buddy",
+  "productName": "Gembody",
+  "description": "Gembody 游戏伴侣 · 桌宠、截图和对话",
+  "author": "Gembody",
+  "version": "1.17.1",
+  "main": "main.cjs"
+}

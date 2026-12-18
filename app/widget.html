@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src data:; form-action 'none'; base-uri 'none'; frame-src 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<style>html{color-scheme:dark;background:#121212;color:#eee;font:14px/1.6 system-ui}body{margin:16px}button,input,select{font:inherit;padding:6px 12px;border-radius:8px}pre{white-space:pre-wrap}svg{max-width:100%}</style>
+</head><body>
+<script>
+'use strict';
+addEventListener('message',function boot(event){
+  if(event.source!==parent||typeof event.data?.source!=='string')return;
+  removeEventListener('message',boot);
+  const {source,lang}=event.data;
+  function report(text){
+    const node=document.createElement('pre');
+    node.textContent=String(text);document.body.append(node);
+  }
+  addEventListener('error',e=>report(e.message));
+  console.log=(...values)=>report(values.join(' '));
+  const script=text=>{const s=document.createElement('script');s.textContent=text;document.body.append(s);};
+  if(lang==='js'||lang==='javascript'){script(source);return;}
+  const tree=new DOMParser().parseFromString(source,'text/html');
+  tree.querySelectorAll('meta,link,base,iframe,object,embed').forEach(el=>el.remove());
+  const snippets=Array.from(tree.querySelectorAll('script'),s=>s.textContent);
+  tree.querySelectorAll('script').forEach(s=>s.remove());
+  document.head.append(...tree.head.querySelectorAll('style'));
+  document.body.replaceChildren(...tree.body.childNodes);
+  for(const code of snippets)script(code);
+  document.dispatchEvent(new Event('DOMContentLoaded',{bubbles:true}));
+  window.dispatchEvent(new Event('load'));
+});
+</script></body></html>

@@ -1,0 +1,45 @@
+{
+  "name": "game-buddy-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "prestart": "node tools/build-reader.cjs",
+    "prebuild": "node tools/build-reader.cjs",
+    "prebuild:dir": "node tools/build-reader.cjs",
+    "prebuild:legacy": "node tools/build-reader.cjs",
+    "start": "electron app",
+    "build": "electron-builder --win nsis --x64 --publish never",
+    "build:dir": "electron-builder --win --dir --x64 --publish never",
+    "build:icon": "electron tools/export-icon.cjs",
+    "build:legacy": "node build.cjs",
+    "test": "node --test test/*.test.cjs"
+  },
+  "build": {
+    "appId": "com.eggist.gamebuddy",
+    "productName": "Gembody",
+    "directories": {"app": "app", "output": "release", "buildResources": "build"},
+    "electronDist": "node_modules/electron/dist",
+    "asar": true,
+    "asarUnpack": ["buddy-reader.exe"],
+    "npmRebuild": false,
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico",
+      "executableName": "Gembody",
+      "artifactName": "Gembody Setup ${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Gembody",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true
+    }
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  }
+}

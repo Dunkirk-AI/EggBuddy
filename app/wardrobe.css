@@ -1,0 +1,45 @@
+#openCloset{width:100%;height:72px;margin:14px 0;padding:0 14px;border-radius:13px;border:1px solid #343434;background:#151515;gap:8px;text-align:left;font-size:14px;color:#fafafa}
+#openCloset span{margin-right:auto}
+#openCloset small{display:block;margin-top:4px}
+#openCloset strong{font-size:12px;font-weight:500}
+#openCloset agent-ball{width:76px}
+#openCloset:hover{background:#202020}
+#closet{width:min(808px,96vw);height:min(685px,96vh);background:#111;border:1px solid #393939;color:#f4f4f4;overflow:hidden;font-size:13px}
+#closet[open]{grid-template-rows:auto minmax(0,1fr) auto;align-items:stretch}
+#closet::backdrop{background:#000a}
+#closet button{flex:none}
+#closet h2{font-weight:600;font-size:18px;margin:0 auto 0 0}
+#closet .option{border:0;padding:0;font-size:13px;gap:8px}
+.hatTop,.hatFoot,.hatLine,.hatAdjust{display:flex;align-items:center;gap:12px}
+.hatTop,.hatFoot{padding:14px 20px}
+.hatTop{border-bottom:1px solid var(--line);gap:22px}
+.hatFoot{border-top:1px solid var(--line)}
+#hatStatus{margin-right:auto;font-size:12px;color:#bbb;overflow-wrap:anywhere}
+.hatBody{display:grid;grid-template-columns:minmax(175px,27%) minmax(0,1fr);min-height:0}
+.hatBody aside{background:#0b0b0b;overflow:auto;padding:16px 10px;border-right:1px solid var(--line)}
+#closet #addGame{width:100%;margin-bottom:12px}
+#hatGames button,#hatChoices button{display:flex;height:auto;width:100%;min-width:0;padding:8px 4px;border-radius:11px;border:1px solid transparent;gap:1px;font:inherit;color:#ddd}
+#hatGames button{justify-content:start;text-align:left;margin-bottom:4px}
+#hatGames button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hatGames small{display:block;margin-top:3px}
+#closet small{color:#aaa;font-size:11px}
+#hatGames button[aria-pressed=true]{background:#252525;color:white}
+#hatGames agent-ball{width:57px;flex:none}
+#hatDetail{padding:16px 20px;overflow:auto;min-height:0}
+#hatStage{display:grid;place-items:center;position:relative;border-radius:14px;background:radial-gradient(ellipse at center,#303030,#191919 78%);height:clamp(126px,24vh,182px)}
+#hatStage agent-ball{height:100%;width:auto;position:absolute}
+#designName{position:absolute;bottom:10px;left:14px;font-size:12px;color:#ccc}
+#hatChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:6px;margin:12px 0}
+#hatChoices button{flex-direction:column;border-color:#333;background:#161616;font-size:11px;padding:5px 0}
+#hatChoices agent-ball{width:100%;max-width:82px}
+#hatChoices button[aria-pressed=true]{border-color:#eee;background:#292929;color:white}
+#hatChoices button:hover,#hatGames button:hover{background:#242424}
+.hatLine,.hatAdjust{margin-top:12px}
+.hatAdjust{border-bottom:1px solid #303030;padding-bottom:12px}
+.hatLine label,.hatAdjust label{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.hatLine label:first-child,.hatAdjust label{flex:1;min-width:0}
+.hatLine input:not([type=checkbox]){min-width:0;flex:1;padding:0 10px;height:35px;border:1px solid #393939;border-radius:9px;background:#191919;color:white;font:inherit;user-select:text}
+.hatAdjust input{min-width:0;flex:1;accent-color:white}
+#dropGame{margin-left:auto}
+#emptyGames{margin:auto;color:#aaa}
+@media(max-width:690px){.hatBody{grid-template-columns:146px 1fr}#hatDetail{padding:10px}.hatLine,.hatAdjust{gap:6px}.hatLine small{display:none}#hatGames agent-ball{width:44px}#hatChoices{grid-template-columns:repeat(3,1fr)}}

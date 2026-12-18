@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Gembody</title>
+<link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="wardrobe.css">
+<script defer src="agent-ball.js"></script>
+<script defer src="vendor/marked.min.js"></script>
+<script defer src="vendor/purify.min.js"></script>
+<script defer src="rich.js"></script>
+<script defer src="panel.js"></script>
+<script defer src="studio.js"></script>
+<script defer src="memory.js"></script>
+<script defer src="wardrobe.js"></script>
+<script defer src="picker.js"></script>
+<script defer src="voice.js"></script>
+</head>
+<body>
+<!-- Tabler Icons (Outline)
+Source: https://github.com/tabler/tabler-icons/blob/3951a41ba543ca79c87cdaf00de7f16370d855e7/icons/outline/screenshot.svg
+
+MIT License
+
+Copyright (c) 2020-2026 Paweł Kuna
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg">
+<symbol viewBox="0 0 24 24" id="i-chevron-down"><path d="M6 9l6 6l6 -6"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-microphone">
+  <path d="M9 5a3 3 0 0 1 3 -3a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3a3 3 0 0 1 -3 -3l0 -5"/>
+  <path d="M5 10a7 7 0 0 0 14 0M8 21l8 0M12 17l0 4"/>
+</symbol>
+<symbol viewBox="0 0 24 24" id="i-check"><path d="M5 12l5 5l10 -10"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-message">
+  <path d="M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1" />
+</symbol>
+<symbol viewBox="0 0 24 24" id="i-plus">
+  <path d="M12 5l0 14" />
+  <path d="M5 12l14 0" />
+</symbol>
+<symbol viewBox="0 0 24 24" id="i-x">
+  <path d="M18 6l-12 12" />
+  <path d="M6 6l12 12" />
+</symbol>
+<symbol viewBox="0 0 24 24" id="i-arrow-up">
+  <path d="M12 5l0 14" />
+  <path d="M18 11l-6 -6" />
+  <path d="M6 11l6 -6" />
+</symbol>
+<symbol viewBox="0 0 24 24" id="i-stop">
+  <path d="M5 7a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -10" />
+</symbol>
+<symbol viewBox="0 0 24 24" id="i-copy">
+  <path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" />
+  <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" />
+</symbol>
+<symbol viewBox="0 0 24 24" id="i-screenshot">
+  <path d="M7 19a2 2 0 0 1 -2 -2" />
+  <path d="M5 13v-2" />
+  <path d="M5 7a2 2 0 0 1 2 -2" />
+  <path d="M11 5h2" />
+  <path d="M17 5a2 2 0 0 1 2 2" />
+  <path d="M19 11v2" />
+  <path d="M19 17v4" />
+  <path d="M21 19h-4" />
+  <path d="M13 19h-2" />
+</symbol>
+<symbol viewBox="0 0 24 24" id="i-pinned">
+  <path d="M9 4v6l-2 4v2h10v-2l-2 -4v-6" />
+  <path d="M12 16l0 5" />
+  <path d="M8 4l8 0" />
+</symbol>
+<symbol viewBox="0 0 24 24" id="i-arrows-diagonal">
+  <path d="M16 4l4 0l0 4" />
+  <path d="M14 10l6 -6" />
+  <path d="M8 20l-4 0l0 -4" />
+  <path d="M4 20l6 -6" />
+</symbol>
+<symbol viewBox="0 0 24 24" id="i-arrows-diagonal-minimize-2">
+  <path d="M18 10h-4v-4" />
+  <path d="M20 4l-6 6" />
+  <path d="M6 14h4v4" />
+  <path d="M10 14l-6 6" />
+</symbol>
+<symbol viewBox="0 0 24 24" id="i-settings">
+  <path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065" />
+  <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+</symbol>
+<symbol viewBox="0 0 24 24" id="i-user">
+  <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</symbol>
+<symbol viewBox="0 0 24 24" id="i-trash">
+  <path d="M4 7l16 0" />
+  <path d="M10 11l0 6" />
+  <path d="M14 11l0 6" />
+  <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+  <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+</symbol>
+<symbol viewBox="0 0 24 24" id="i-search">
+  <path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+  <path d="M21 21l-6 -6" />
+</symbol>
+<symbol viewBox="0 0 24 24" id="i-refresh">
+  <path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" />
+  <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" />
+</symbol>
+<symbol viewBox="0 0 24 24" id="i-player-play">
+  <path d="M7 4v16l13 -8l-13 -8" />
+</symbol>
+<symbol viewBox="0 0 24 24" id="i-download">
+  <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
+  <path d="M7 11l5 5l5 -5" />
+  <path d="M12 4l0 12" />
+</symbol>
+</svg>
+<main>
+  <aside id="rail">
+    <div class="brand"><img id="railAvatar" alt="">Gembody</div>
+    <button id="create"><svg><use href="#i-plus"/></svg>新对话</button>
+    <label id="searchBox"><svg><use href="#i-search"/></svg><input id="find" placeholder="搜索对话" aria-label="搜索历史标题"></label>
+    <button id="live" class="nav"><svg><use href="#i-message"/></svg><span id="liveLabel">当前对话</span></button>
+    <div class="caption" id="historyLabel">历史对话</div>
+    <div id="entries"></div>
+    <button id="memories" class="nav"><svg><use href="#i-download"/></svg>记忆与导入</button>
+    <button id="settings" class="nav"><svg><use href="#i-settings"/></svg>设置</button>
+    <button id="account" class="nav"><svg><use href="#i-user"/></svg>账号与用量</button>
+  </aside>
+  <div id="workspace">
+  <header>
+    <div class="brand"><img id="avatar" alt="" hidden>Gembody</div>
+    <div id="picker">
+      <button id="pickModel" aria-label="选择模型" aria-haspopup="menu" aria-expanded="false" aria-controls="modelMenu" disabled><span id="modelLabel">自动</span><svg><use href="#i-chevron-down"/></svg></button>
+      <div id="modelMenu" role="menu" aria-label="选择模型" hidden></div>
+    </div>
+    <span id="status" aria-live="polite"></span>
+    <span id="pageTitle">当前对话</span>
+    <button id="connection" title="连接设置"></button>
+    <button id="new" title="新对话" hidden><svg><use href="#i-plus"/></svg></button>
+    <button id="pin" title="固定窗口，切回游戏时保留" aria-pressed="false"><svg><use href="#i-pinned"/></svg></button>
+    <button id="expand" title="展开完整窗口" aria-label="展开完整窗口"><svg><use href="#i-arrows-diagonal"/></svg></button>
+    <button id="close" title="收起 (Esc)"><svg><use href="#i-x"/></svg></button>
+  </header>
+  <div id="projectStrip" hidden><span id="projectTarget"></span><button id="syncProject" class="plain">刷新</button></div>
+  <section id="welcome">
+    <div class="orb"><img id="hero" alt=""></div>
+    <h1>想问点什么？</h1>
+    <p>截取游戏画面，或直接告诉我你遇到的问题。</p>
+    <div class="starters"><button>分析当前画面</button><button>比较两套方案</button><button>做个交互计算器</button></div>
+  </section>
+  <div id="sessionTools" class="archiveHead" hidden></div>
+  <section id="history" aria-label="本次对话" hidden></section>
+  <section id="archive" class="page" hidden></section>
+  <section id="memoryPage" class="page" hidden>
+    <div class="inner">
+      <h1>游戏记忆</h1>
+      <p id="memoryInfo">在本机整理对话，选好后再启用。</p>
+      <div id="memoryLibrary">
+        <button class="memoryRow" id="fromCurrent">整理当前对话<small id="liveCount"></small></button>
+        <div class="memorySources">
+          <button id="fromBrowser">读取 ChatGPT 对话<small>Chrome / Edge · 当前已加载的文字</small></button>
+          <button id="fromFile">导入报告或文件<small>记忆报告 MD、ChatGPT ZIP、JSON、TXT</small></button>
+          <button id="fromLocal">Gembody 历史<small>从已保存的问答中选择</small></button>
+          <button id="fromText">粘贴或手写<small>对话片段、设定和目前进度</small></button>
+        </div>
+        <div id="memoryStatus" role="status"></div>
+        <div id="sourcePicker" hidden>
+          <input id="sourceFilter" placeholder="搜索对话标题" aria-label="搜索导入的对话标题">
+          <div id="sourceRows"></div>
+        </div>
+        <h2>已保存的记忆</h2>
+        <input id="memoryFilter" maxlength="100" type="search" placeholder="搜索游戏、标题、备注或正文" aria-label="搜索本机记忆">
+        <div id="memoryRows"></div>
+      </div>
+      <div id="memoryEditor" hidden>
+        <div id="reportActions">
+          <button class="plain" id="extractReport">本机摘录</button>
+          <button class="plain" id="aiReport">用 Codex 整理</button>
+          <button class="plain" id="undoReport">返回原文</button>
+          <button class="plain" id="exportReport">导出报告 .md</button>
+        </div>
+        <small id="reportHint" role="status"></small>
+        <div class="memoryFields">
+          <label>标题<input id="memoryName" maxlength="100" placeholder="例如 我的第一座城"></label>
+          <label>关联游戏<input id="memoryGame" maxlength="80" placeholder="留空则不限游戏"></label>
+        </div>
+        <small>填写游戏名后，仅在检测到该游戏或问题提及它时使用。多个别名用逗号分隔。</small>
+        <label>长期设定和最新进度<textarea id="memoryNote" maxlength="900" rows="2" placeholder="人物关系、地名、正在做的事。这里的内容会优先保留。"></textarea></label>
+        <label><span id="bodyLabel">对话预览</span> · 可编辑 <span id="memorySize"></span><textarea id="memoryBody" rows="6" placeholder="在这里粘贴聊天记录、记忆报告或手写记忆"></textarea></label>
+        <label class="option"><span>启用记忆<small id="memoryScope"></small></span><input id="memoryEnabled" type="checkbox"></label>
+        <div class="foot"><button id="memoryBack" class="plain">取消</button><button id="memoryDelete" class="plain">删除记忆</button><button id="memorySave" class="plain">保存记忆</button><button id="resumeMemory" class="primary">保存并接着聊</button></div>
+      </div>
+    </div>
+  </section>
+  <section id="preferences" class="page" hidden>
+    <div class="inner">
+      <h1>模型与连接</h1>
+      <p>选择 Gembody 发送问题和截图时使用的服务。</p>
+      <div id="providers">
+        <button data-provider="codex">Agent <small>Codex · 使用本机登录</small></button>
+        <button id="apiMode">API <small>DeepSeek · 自定义接口</small></button>
+      </div>
+      <button id="openCloset"><span>游戏头饰<small>按游戏自动换装 · 试戴或添加游戏</small></span><agent-ball state="idle" headwear="wizard" paused></agent-ball><strong>管理头饰</strong></button>
+      <div id="codexOptions">
+        <div class="segments" aria-label="Codex 连接方式">
+          <button id="directMode">直接连接</button><button id="projectMode">连接 Codex 项目</button>
+        </div>
+        <div id="connectionState" role="status" aria-live="polite">
+          <div><strong id="healthTitle">等待检测</strong><small id="healthDetail"></small></div>
+          <button id="testConnection" class="plain">检测连接</button>
+          <button id="connectNow" class="primary" hidden>保存并连接</button>
+        </div>
+        <p id="directHint">直连使用临时会话，记录只保存到 Gembody，不会写入 Codex 项目。</p>
+        <div id="projectOptions" hidden>
+          <label class="field">官方项目<select id="projectSelect" aria-label="官方项目"></select><button class="plain" id="reloadProjects">刷新</button></label>
+          <small id="projectHint" role="status"></small>
+          <p>问题和截图直接发到所选项目，由 Codex 保存。首次打开显示最近的对话，之后回到上次选择。左栏可切换项目会话。</p>
+        </div>
+        <label class="field">Codex 模型<select id="codexModel"><option value="">自动 · 最高 GPT-6.1</option></select></label>
+        <p id="catalogInfo">自动选择当前账号中不高于 6.1 的模型。</p>
+        <label class="option"><span>Codex 本机只读权限<small>允许 Gembody 自主运行只读命令，查询进程、系统和可访问的本机文件。游戏检测和查询结果会发给 Codex。</small></span><input type="checkbox" id="reader"></label>
+        <div id="readerOptions">
+          <div class="field"><small id="detection" role="status">仅在本机检测，不消耗 Token</small><button class="plain" id="detect">检测游戏</button></div>
+          <div class="field"><span>常用游戏目录<small id="folderName"></small></span><button class="plain" id="selectFolder">选择目录</button><button class="plain" id="removeFolder">移除</button></div>
+          <small>可选，用于快速查找日志和配置。只读权限覆盖沙箱可访问的其他目录。关闭上方开关并保存可停止本机查询。</small>
+        </div>
+        <label class="option"><span>联网搜索<small>Codex 可查询攻略、图鉴并附来源。搜索词会发到网络，可能增加用量。</small></span><input type="checkbox" id="webSearch"></label>
+      </div>
+      <div id="apiOptions" hidden>
+        <div class="segments"><button data-provider="deepseek">DeepSeek</button><button data-provider="custom">自定义 · OpenAI 兼容</button></div>
+        <label class="field">接口地址<input id="endpoint" type="url" autocomplete="off" placeholder="https://api.example.com/v1"></label>
+        <label class="field">模型名称<input id="model" autocomplete="off" placeholder="输入服务商提供的模型 ID"></label>
+        <label class="field">API Key<input id="secret" type="password" autocomplete="new-password" maxlength="4096"></label>
+        <p id="keyInfo"></p>
+      </div>
+      <label class="option"><span>主动配图<small>在合适时配原图或 HTML 示意图。当前及历史回复会自动加载可见的网络图片，图片站点可看到你的 IP。关闭后需点击加载网络图片。</small></span><input type="checkbox" id="autoPictures"></label>
+      <label class="option"><span>高清截图<small>长边从 1536 提升至 2560 像素，可能消耗更多 Token。</small></span><input type="checkbox" id="detail"></label>
+      <label class="option"><span>保存对话记录<small>加密保存最近 40 个对话，启动时恢复当前连接上次的对话。续聊时带上近期文字，截图和媒体仅本次可见。</small></span><input type="checkbox" id="remember"></label>
+      <div class="foot"><span id="connectionHint">切换服务后会切换对话。</span><button class="primary" id="save">保存并使用</button></div>
+    </div>
+  </section>
+  <section id="profile" class="page" hidden>
+    <div class="inner">
+      <h1>账号与用量</h1>
+      <div class="option"><span>Codex<small id="identity">读取本机账号…</small></span><button id="refresh" title="刷新登录状态和额度"><svg><use href="#i-refresh"/></svg></button></div>
+      <div class="meter weekly" aria-live="polite">
+        <small>Codex · 账号本周已用</small>
+        <div><strong id="weeklyUsed">—</strong><span id="weeklyReset"></span></div>
+        <progress id="weeklyBar" max="100" value="0" hidden aria-label="账号本周已用"></progress>
+        <b id="weeklyChange">正在读取周额度…</b>
+        <span id="weeklyNote"></span>
+      </div>
+      <div class="meter"><small>本次启动以来 · 各服务报告的 Token 总和</small><strong id="total">—</strong><span id="usageNote"></span></div>
+      <div class="option"><span>DeepSeek<small id="deepState"></small></span><button class="plain" data-forget="deepseek">移除密钥</button></div>
+      <div class="option"><span>自定义 API<small id="customState"></small></span><button class="plain" data-forget="custom">移除密钥</button></div>
+      <div class="foot"><span>登录和订阅由各服务商管理。</span><button class="plain" id="clearLibrary">清空历史对话</button></div>
+    </div>
+  </section>
+  <div id="notice" role="status" hidden></div>
+  <div id="composer">
+    <div id="attachment" role="list" aria-label="待发送图片" hidden></div>
+    <textarea id="prompt" rows="1" maxlength="16000" aria-label="问 Gembody" placeholder="问 Gembody，或附上游戏截图…"></textarea>
+    <div class="actions">
+      <button id="capture" title="截取桌宠所在的整块屏幕"><svg><use href="#i-screenshot"/></svg><span>截图</span></button>
+      <button id="mic" title="Codex 听写 · 结束录音后由 OpenAI 转写"><svg><use href="#i-microphone"/></svg></button>
+      <button id="send" title="发送 (Enter)" disabled><svg><use href="#i-arrow-up"/></svg></button>
+      <button id="stop" title="停止生成" hidden><svg><use href="#i-stop"/></svg></button>
+    </div>
+    <div id="dictation" hidden>
+      <button id="cancelVoice" title="取消语音输入 (Esc)"><svg><use href="#i-x"/></svg></button>
+      <canvas id="wave" aria-label="麦克风实时音量"></canvas>
+      <span id="voiceStatus" role="status"></span>
+      <button id="retryVoice" hidden>重试转写</button>
+      <button id="finishVoice" title="停止并转成文字"><svg><use href="#i-stop"/></svg></button>
+      <button id="sendVoice" title="转成文字并发送"><svg><use href="#i-arrow-up"/></svg></button>
+    </div>
+  </div>
+  </div>
+  <dialog id="viewer"><button id="back" title="关闭预览"><svg><use href="#i-x"/></svg></button><div class="previewFrame"><img alt="图片预览"></div></dialog>
+  <dialog id="closet" aria-labelledby="closetTitle">
+    <div class="hatTop">
+      <h2 id="closetTitle">游戏头饰</h2>
+      <label class="option">自动换装<input type="checkbox" id="autoHats"></label>
+      <button id="scanHats" class="plain">立即检测</button>
+    </div>
+    <div class="hatBody">
+      <aside>
+        <button id="addGame" class="plain">添加游戏</button>
+        <div id="hatGames"></div>
+      </aside>
+      <section id="hatDetail">
+        <div id="hatStage"><agent-ball id="tryBall" state="idle"></agent-ball><span id="designName"></span></div>
+        <div id="hatChoices"></div>
+        <div class="hatAdjust">
+          <label>大小<input id="hatSize" type="range" min="65" max="130"></label>
+          <label>高低<input id="hatY" type="range" min="-22" max="22"></label>
+          <button id="resetFit" class="plain">复位</button>
+        </div>
+        <div class="hatLine">
+          <label>游戏名<input id="hatName" maxlength="48" placeholder="输入游戏名称"></label>
+          <label class="option">启用<input id="hatEnabled" type="checkbox"></label>
+        </div>
+        <div class="hatLine">
+          <label>进程名<input id="hatExe" maxlength="1000" placeholder="游戏进程名，多个用逗号隔开"></label>
+          <button id="pickExe" class="plain">选择 EXE</button>
+        </div>
+        <div class="hatLine">
+          <button id="pickHat" class="plain">导入 PNG</button>
+          <input type="file" id="hatFile" accept="image/png" hidden>
+          <small>透明背景 · 最大 512 KB</small>
+          <button id="dropGame" class="plain">移除游戏</button>
+        </div>
+      </section>
+      <p id="emptyGames" hidden>添加一款游戏，选择进程和头饰。</p>
+    </div>
+    <div class="hatFoot">
+      <span id="hatStatus" role="status"></span>
+      <button class="plain" id="hatCancel">取消</button>
+      <button class="primary" id="hatSave">保存头饰</button>
+    </div>
+  </dialog>
+</main>
+<template id="messageIcon"><svg><use href="#i-message"/></svg></template>
+<template id="copyIcon"><svg><use href="#i-copy"/></svg></template>
+<template id="removeIcon"><svg><use href="#i-x"/></svg></template>
+</body>
+</html>

@@ -1,0 +1,11 @@
+node_modules/
+app/buddy-reader.exe
+dist/
+release/
+qa-*/
+test/gb-unit-*/
+/preview/
+/promo/
+.env
+.env.*
+*.log

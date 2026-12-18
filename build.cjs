@@ -1,0 +1,12 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const out = path.join(__dirname,'dist','GameBuddy');
+const runtime = process.argv[2] || path.join(__dirname,'node_modules/electron/dist');
+if (!fs.existsSync(path.join(runtime,'electron.exe'))) throw Error('请先安装 Windows Electron 依赖');
+if (fs.existsSync(out)) throw Error('请先保留或移走旧的 dist/GameBuddy 目录');
+fs.mkdirSync(out,{recursive:true});
+fs.cpSync(runtime,out,{recursive:true,filter:file=>path.basename(file)!=='default_app.asar'});
+fs.renameSync(path.join(out,'electron.exe'),path.join(out,'GameBuddy.exe'));
+fs.cpSync(path.join(__dirname,'app'),path.join(out,'resources','app'),{recursive:true});
+console.log(path.join(out,'GameBuddy.exe'));
